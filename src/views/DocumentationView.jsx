@@ -98,6 +98,18 @@ const referenceDocs = [
     icon: 'bi-clipboard-check',
   },
   {
+    title: 'Skills & Skill Security Scanning',
+    description: 'How skills load, the allow-bundled cost story, authoring a custom skill, and vetting third-party skills with the 1.4 scanner (load-time gate, skill_scan tool, Claude Code skill-pack).',
+    url: `${GITHUB_DOCS_URL}/user/SKILLS.md`,
+    icon: 'bi-lightbulb',
+  },
+  {
+    title: 'Release Notes 1.4.0',
+    description: 'The skill-security release: deterministic skill scanning, Spring Boot 4.1.3 (Spring Security 7.1.3), Embabel 1.5.4, CVE pins. One breaking change: HIGH-severity skills are refused at load time.',
+    url: `${GITHUB_URL}/blob/main/releases/release-1.4.0.md`,
+    icon: 'bi-journal-text',
+  },
+  {
     title: 'Release Notes 1.3.1',
     description: 'Dependency refresh: Spring Boot 4.1.2, Camel 4.23.0 LTS, Drools 10.2, fabric8 8. No API, configuration or behaviour changes.',
     url: `${GITHUB_URL}/blob/main/releases/release-1.3.1.md`,
@@ -117,7 +129,7 @@ const referenceDocs = [
   },
   {
     title: 'Examples',
-    description: '42 standalone Spring Boot examples covering scheduling, GOAP, documents, voice, and more.',
+    description: '43 standalone Spring Boot examples covering scheduling, GOAP, documents, voice, and more.',
     url: GITHUB_EXAMPLES_URL,
     icon: 'bi-code-square',
   },

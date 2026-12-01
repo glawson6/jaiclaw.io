@@ -10,7 +10,7 @@ const MAVEN_SNIPPET = `<dependencyManagement>
     <dependency>
       <groupId>io.jaiclaw</groupId>
       <artifactId>jaiclaw-bom</artifactId>
-      <version>1.3.1</version>
+      <version>1.4.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -54,11 +54,11 @@ export default function HomeView() {
         <div className="hero-content">
           <h1>The Java Framework for Building AI Assistants That Actually Ship</h1>
           <div className="version-badge-row">
-            <span className="version-badge">1.3.1 · Stable release</span>
+            <span className="version-badge">1.4.0 · Stable release</span>
           </div>
-          <p className="hero-subtitle">Java 21 · Spring Boot 4.1.2 · Spring AI 2.0.1 · Embabel 1.5.3 · Camel 4.23</p>
+          <p className="hero-subtitle">Java 21 · Spring Boot 4.1.3 · Spring AI 2.0.1 · Embabel 1.5.4 · Camel 4.23</p>
           <p className="hero-description">
-            Production-ready <strong>agentic AI</strong> framework with 168 Maven modules and 31 Spring Boot starters. Connect any LLM to 11 messaging channels — Telegram, Slack, Discord, Email, SMS, Signal, Teams, WhatsApp, Google Chat, LINE, and Matrix — with tools, skills, memory, multi-agent planning, and MCP server hosting built in.
+            Production-ready <strong>agentic AI</strong> framework with 173 Maven modules and 30 Spring Boot starters. Connect any LLM to 11 messaging channels — Telegram, Slack, Discord, Email, SMS, Signal, Teams, WhatsApp, Google Chat, LINE, and Matrix — with tools, skills, memory, multi-agent planning, and MCP server hosting built in.
           </p>
           <div className="hero-buttons">
             <Link to="/docs" className="product-link-btn">
@@ -79,11 +79,11 @@ export default function HomeView() {
       {/* Stats Bar */}
       <section className="stats-bar">
         <div className="stats-bar-inner">
-          <StatCounter value="168" label="Maven Modules" />
-          <StatCounter value="31" label="Starters" />
+          <StatCounter value="173" label="Maven Modules" />
+          <StatCounter value="30" label="Starters" />
           <StatCounter value="11" label="Channels" />
           <StatCounter value="11" label="LLM Providers" />
-          <StatCounter value="42" label="Examples" />
+          <StatCounter value="43" label="Examples" />
         </div>
       </section>
 
@@ -153,7 +153,7 @@ export default function HomeView() {
         <CodeBlock code={MAVEN_SNIPPET} language="xml" />
         <p style={{ textAlign: 'center', color: '#666', fontSize: '0.9rem', maxWidth: 720, margin: '10px auto 0' }}>
           <i className="bi bi-info-circle" style={{ marginRight: 6, color: '#7851a9' }}></i>
-          1.3.1 is available on Maven Central. The TapTech Nexus mirror
+          1.4.0 is available on Maven Central. The TapTech Nexus mirror
           (<code>tooling.taptech.net/repository/maven-releases</code>) is
           maintained as an optional secondary source — see the commented block
           in the snippet above.
@@ -167,7 +167,83 @@ export default function HomeView() {
         />
       </section>
 
-      {/* What's New in 1.3 */}
+      {/* What's New in 1.4 */}
+      <section className="home-features-section">
+        <div style={{
+          maxWidth: 900,
+          margin: '0 auto',
+          padding: '28px 32px',
+          background: '#f9f9f9',
+          border: '1px solid #e5e5e5',
+          borderLeft: '4px solid #cfb53b',
+          borderRadius: 6,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+            <i className="bi bi-shield-check" style={{ fontSize: '1.6rem', color: '#7851a9' }}></i>
+            <h3 style={{ margin: 0 }}>New in 1.4 — the skill-security release</h3>
+          </div>
+          <p style={{ color: '#333', marginBottom: 12 }}>
+            <strong>1.4.0</strong> (2026-11-30) is the current release. A skill is prose that lands
+            in the model&apos;s context, so a hostile one is a prompt-injection vector built to be
+            invisible to a human reader. 1.4.0 scans every skill <strong>before</strong> it reaches
+            the model.
+          </p>
+          <ul style={{ color: '#333', marginBottom: 12, paddingLeft: 20 }}>
+            <li>
+              <strong>Deterministic skill scanner</strong> — <code>SkillSecurityScanner</code> (pure
+              Java) finds invisible Unicode (TAG, zero-width, bidi — hidden payloads decoded), hidden
+              markup, injected instructions, role spoofing, beacons, credential exfiltration,
+              pipe-to-shell installs, persistence, encoded blobs, embedded credentials and homoglyphs.
+            </li>
+            <li>
+              <strong>Load-time gate</strong> — <code>SkillLoader</code> refuses a skill with a HIGH
+              or CRITICAL finding and logs it at ERROR
+              (<code>jaiclaw.skills.security.mode=block|warn|off</code>, <code>block-at=high</code>).
+            </li>
+            <li>
+              <strong><code>skill_scan</code> agent tool</strong> and the bundled
+              <code> skill-security-scan</code> skill — vet a third-party skill before installing it;
+              paths are confined to the workspace and <code>~/.jaiclaw</code>.
+            </li>
+            <li>
+              <strong>Claude Code skill-pack</strong> — the same scanner as a JBang script, usable as
+              a CI gate.
+            </li>
+            <li>
+              <strong>Dependency and CVE refresh</strong> — Spring Boot 4.1.3 (Spring Security 7.1.3,
+              five CVEs), Embabel 1.5.4, and pins for jinjava, Guava, org.json, jsoup and jline.
+              Spring AI stays at 2.0.1 on purpose.
+            </li>
+          </ul>
+          <p style={{ color: '#555', fontSize: '0.95rem', marginBottom: 12 }}>
+            Upgrading from 1.3.x? The one behaviour change: a skill with a HIGH-severity finding is
+            refused at load time (set <code>jaiclaw.skills.security.mode=warn</code> while you
+            review). <code>jaiclaw.security.default-tool-profile</code> still defaults
+            to <code>FULL</code>; the flip to <code>MINIMAL</code> moved to 1.5.0, so set it
+            explicitly now.
+          </p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+            <a
+              href={`${GITHUB_URL}/blob/main/releases/release-1.4.0.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="product-link-btn"
+            >
+              1.4.0 release notes
+            </a>
+            <a
+              href={`${GITHUB_DOCS_URL}/user/SKILLS.md#vetting-third-party-skills-skill-security-scan`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="product-link-btn"
+            >
+              Vetting third-party skills
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Since 1.3 */}
       <section className="home-features-section">
         <div style={{
           maxWidth: 900,
@@ -180,14 +256,13 @@ export default function HomeView() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
             <i className="bi bi-shield-lock" style={{ fontSize: '1.6rem', color: '#7851a9' }}></i>
-            <h3 style={{ margin: 0 }}>New in 1.3 — the fail-closed release</h3>
+            <h3 style={{ margin: 0 }}>Since 1.3 — the fail-closed release</h3>
           </div>
           <p style={{ color: '#333', marginBottom: 12 }}>
-            <strong>1.3.1</strong> (2026-10-26) is the current release: a dependency refresh to
-            Spring Boot 4.1.2, Apache Camel 4.23.0 LTS, Drools 10.2 and fabric8 8 with no API,
-            configuration or behaviour changes — bump the BOM version. The feature line is
-            <strong> 1.3.0</strong> (2026-10-07): security controls that existed but could not be
-            reached, or silently did nothing, now <strong>refuse</strong> where they used to proceed.
+            <strong>1.3.0</strong> (2026-10-07) made security controls that existed but could not be
+            reached, or silently did nothing, <strong>refuse</strong> where they used to proceed.
+            1.3.1 (2026-10-26) followed with a dependency refresh — Apache Camel 4.23.0 LTS,
+            Drools 10.2 and fabric8 8 — and no API, configuration or behaviour changes.
           </p>
           <ul style={{ color: '#333', marginBottom: 12, paddingLeft: 20 }}>
             <li>
@@ -214,10 +289,8 @@ export default function HomeView() {
             </li>
           </ul>
           <p style={{ color: '#555', fontSize: '0.95rem', marginBottom: 12 }}>
-            Upgrading from 1.2.0? Read the breaking changes first — each only affects a
-            configuration where the control was never working.{' '}
-            <code>jaiclaw.security.default-tool-profile</code> still defaults to <code>FULL</code>;
-            the flip to <code>MINIMAL</code> moved to 1.4.0, so set it explicitly now.
+            Upgrading from 1.2.x? Read the 1.3.0 breaking changes first — each only affects a
+            configuration where the control was never working.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
             <a

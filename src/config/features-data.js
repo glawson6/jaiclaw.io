@@ -69,12 +69,13 @@ export const features = [
     id: 'skills',
     title: 'Skills System',
     icon: 'bi-lightbulb',
-    description: '70+ bundled skills loaded from markdown with YAML frontmatter. Create custom skills or use the built-in library.',
+    description: '70+ bundled skills loaded from markdown with YAML frontmatter. Create custom skills or use the built-in library. Since 1.4 every skill is security-scanned before it reaches the model.',
     highlights: [
       { label: '70+ Bundled Skills', detail: 'System admin to content generation' },
       { label: 'Markdown Format', detail: 'YAML frontmatter + markdown body' },
       { label: 'Custom Skills', detail: 'Add your own with simple markdown files' },
       { label: 'Skill Profiles', detail: 'Assign skill sets per use case' },
+      { label: 'Security Scanning', detail: 'Deterministic scan for hidden text, injected instructions and exfiltration — load-time gate, skill_scan tool, Claude Code skill-pack' },
     ],
   },
   {
